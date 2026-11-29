@@ -1,13 +1,15 @@
 
 <?php
+session_start();
+
 require_once "conexao.php";
 
 $email = $_POST['email'];
 $senha = $_POST['senha'];
 
-$sql = "select * from usuarios WHERE email = ?";
+$sql = "SELECT * FROM usuarios WHERE email = ?";
 $comando = mysqli_prepare($conexao, $sql);
- 
+
 mysqli_stmt_bind_param($comando, "s", $email);
 mysqli_stmt_execute($comando);
 
@@ -25,19 +27,21 @@ if ($quantidade == 1) {
         $email = $linha['email'];
         $idusuario = $linha['idusuario'];
 
-        session_start();
-
         $_SESSION['email'] = $email;
         $_SESSION['nome'] = $nome;
         $_SESSION['idusuario'] = $idusuario;
 
         header("Location: principal.php");
+        exit;
 
     } else {
-        header("Location: index.php?erro=login&email=$email");
+
+        header("Location: index.php?erro=login&email=" . urlencode($email));
+        exit;
     }
 
 } else {
-    header("Location: index.php?erro=login&email=$email");
+
+    header("Location: index.php?erro=login&email=" . urlencode($email));
+    exit;
 }
-?>
