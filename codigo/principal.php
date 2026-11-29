@@ -75,7 +75,7 @@
 
         <a href="form_cliente.php">Cadastrar Clientes</a>
 
-        <a href="listar_clientes.php">Listar Clientes</a>
+        <a href="listar_cliente.php">Listar Clientes</a>
 
         <a href="form_venda.php">Registrar Venda</a>
 
