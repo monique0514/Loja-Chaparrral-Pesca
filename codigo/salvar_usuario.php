@@ -21,7 +21,6 @@ if (mysqli_stmt_execute($comando)) {
 
 } else {
 
-    echo "Erro ao cadastrar usuário: " . mysqli_stmt_error($comando);
+    die("Erro ao cadastrar usuário: " . mysqli_stmt_error($comando));
 
 }
-
