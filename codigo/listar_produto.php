@@ -1,9 +1,14 @@
+
 <?php
 require_once "conexao.php";
 
-$sql = "SELECT * FROM produtos";
+$sql = "SELECT * FROM produtos ORDER BY idproduto DESC";
 
 $resultado = mysqli_query($conexao, $sql);
+
+if (!$resultado) {
+    die("Erro ao listar produtos: " . mysqli_error($conexao));
+}
 ?>
 
 <!DOCTYPE html>
@@ -30,6 +35,7 @@ $resultado = mysqli_query($conexao, $sql);
             background-color: white;
             border-radius: 12px;
             box-shadow: 0px 4px 12px #00000030;
+            overflow-x: auto;
         }
 
         h1 {
@@ -71,6 +77,15 @@ $resultado = mysqli_query($conexao, $sql);
             border-radius: 6px;
             margin-top: 20px;
         }
+
+        .botao:hover {
+            background-color: #b58b20;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 20px;
+        }
     </style>
 
 </head>
@@ -96,35 +111,55 @@ $resultado = mysqli_query($conexao, $sql);
             <th>Ações</th>
         </tr>
 
-        <?php
-        while ($produto = mysqli_fetch_array($resultado)) {
-        ?>
+        <?php if (mysqli_num_rows($resultado) > 0) { ?>
 
-        <tr>
-            <td><?php echo $produto['idproduto']; ?></td>
-            <td><?php echo $produto['nome']; ?></td>
-            <td><?php echo $produto['descricao']; ?></td>
-            <td>R$ <?php echo $produto['preco']; ?></td>
-            <td><?php echo $produto['estoque']; ?></td>
-            <td><?php echo $produto['foto']; ?></td>
-            <td><?php echo $produto['destaque']; ?></td>
+            <?php while ($produto = mysqli_fetch_assoc($resultado)) { ?>
 
-            <td>
-                <a href="editar_produto.php?idproduto=<?php echo $produto['idproduto']; ?>">
-                    Editar
-                </a>
-            </td>
-        </tr>
+                <tr>
+                    <td><?php echo htmlspecialchars($produto['idproduto']); ?></td>
 
-        <?php
-        }
-        ?>
+                    <td><?php echo htmlspecialchars($produto['nome']); ?></td>
+
+                    <td><?php echo htmlspecialchars($produto['descricao']); ?></td>
+
+                    <td>R$ <?php echo number_format((float)$produto['preco'], 2, ',', '.'); ?></td>
+
+                    <td><?php echo htmlspecialchars($produto['estoque']); ?></td>
+
+                    <td>
+                        <?php echo htmlspecialchars($produto['foto'] ?? 'Sem foto'); ?>
+                    </td>
+
+                    <td><?php echo htmlspecialchars($produto['destaque']); ?></td>
+
+                    <td>
+                        <a href="editar_produto.php?idproduto=<?php echo urlencode($produto['idproduto']); ?>">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+
+            <?php } ?>
+
+        <?php } else { ?>
+
+            <tr>
+                <td colspan="8" class="vazio">
+                    Nenhum produto cadastrado.
+                </td>
+            </tr>
+
+        <?php } ?>
 
     </table>
 
-    <a href="form_produto.php" class="botao">Cadastrar Produto</a>
+    <a href="form_produto.php" class="botao">
+        Cadastrar Produto
+    </a>
 
-    <a href="principal.php" class="botao">Voltar ao Menu</a>
+    <a href="principal.php" class="botao">
+        Voltar ao Menu
+    </a>
 
 </div>
 
