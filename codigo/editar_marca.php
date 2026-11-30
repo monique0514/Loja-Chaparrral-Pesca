@@ -1,3 +1,4 @@
+<?php require_once "verificar_sessao.php"; ?>
 <?php
 
 require_once "conexao.php";
@@ -22,6 +23,7 @@ $marca = mysqli_fetch_assoc($resultado);
 <html lang="pt-br">
 
 <head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta charset="UTF-8">
     <title>Editar Marca</title>
 </head>

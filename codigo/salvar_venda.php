@@ -1,17 +1,15 @@
 <?php
-
-session_start();
-
+require_once "verificar_sessao.php";
 require_once "conexao.php";
 
 if (!isset($_SESSION['idusuario'])) {
     die("Você precisa estar logado para registrar uma venda.");
 }
 
-$idcliente = $_POST['idcliente'];
-$idproduto = $_POST['idproduto'];
+$idcliente = (int) $_POST['idcliente'];
+$idproduto = (int) $_POST['idproduto'];
 $quantidade = (int) $_POST['quantidade'];
-$idusuario = $_SESSION['idusuario'];
+$idusuario = (int) $_SESSION['idusuario'];
 
 if ($quantidade <= 0) {
     die("Quantidade inválida.");
@@ -25,13 +23,10 @@ try {
             WHERE idproduto = ? FOR UPDATE";
 
     $comando = mysqli_prepare($conexao, $sql);
-
     mysqli_stmt_bind_param($comando, "i", $idproduto);
-
     mysqli_stmt_execute($comando);
 
     $resultado = mysqli_stmt_get_result($comando);
-
     $produto = mysqli_fetch_assoc($resultado);
 
     if (!$produto) {
@@ -69,7 +64,6 @@ try {
     $comando = mysqli_prepare($conexao, $sql);
 
     mysqli_stmt_bind_param($comando, "ii", $quantidade, $idproduto);
-
     mysqli_stmt_execute($comando);
 
     mysqli_commit($conexao);

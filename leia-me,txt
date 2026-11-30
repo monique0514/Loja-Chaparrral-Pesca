@@ -1,0 +1,13 @@
+CHAPARRAL PESCA - COMO EXECUTAR
+
+1. Tenha Docker Desktop aberto.
+2. Abra o terminal na pasta que contém docker-compose.yml.
+3. Execute: docker compose up -d --build
+4. Acesse: http://localhost:81
+
+Banco: loja_chaparral_pesca
+Usuário inicial: admin@chaparral.com
+Senha inicial: senha123
+
+IMPORTANTE: o SQL de inicialização do MariaDB roda automaticamente somente quando o volume/diretório de dados do banco é criado pela primeira vez. Se já existir um banco antigo, os INSERTs iniciais não serão executados novamente. Não apague volumes sem fazer backup.
+Fotos de produtos: codigo/uploads/ (JPG, PNG ou WEBP, até 3 MB).

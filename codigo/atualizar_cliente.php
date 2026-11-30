@@ -1,3 +1,4 @@
+<?php require_once "verificar_sessao.php"; ?>
 <?php
 require_once "conexao.php";
 
@@ -16,5 +17,5 @@ mysqli_stmt_bind_param($comando, "sssssi", $nome, $cpf, $telefone, $email, $ende
 
 mysqli_stmt_execute($comando);
 
-header("Location: listar_clientes.php");
+header("Location: listar_cliente.php");
 ?>

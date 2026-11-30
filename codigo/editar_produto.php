@@ -1,3 +1,4 @@
+<?php require_once "verificar_sessao.php"; ?>
 <?php
 require_once "conexao.php";
 
@@ -20,6 +21,7 @@ $produto = mysqli_fetch_array($resultado);
 <html lang="pt-br">
 
 <head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta charset="UTF-8">
     <title>Editar Produto - Chaparral Pesca</title>
 
@@ -76,7 +78,7 @@ $produto = mysqli_fetch_array($resultado);
 
     <h3>Editar Produto</h3>
 
-    <form action="atualizar_produto.php" method="post">
+    <form action="atualizar_produto.php" method="post" enctype="multipart/form-data">
 
         <input type="hidden" name="idproduto"
         value="<?php echo $produto['idproduto']; ?>">
@@ -97,13 +99,11 @@ $produto = mysqli_fetch_array($resultado);
         <input type="text" name="estoque"
         value="<?php echo $produto['estoque']; ?>">
 
-        Foto:
-        <input type="text" name="foto"
-        value="<?php echo $produto['foto']; ?>">
+        Foto atual: <?php echo htmlspecialchars($produto['foto']); ?>
+        <input type="file" name="foto" accept="image/jpeg,image/png,image/webp">
 
         Destaque:
-        <input type="text" name="destaque"
-        value="<?php echo $produto['destaque']; ?>">
+        <input type="checkbox" name="destaque" value="1" <?php echo $produto['destaque'] ? 'checked' : ''; ?>>
 
         ID da categoria:
         <input type="text" name="idcategoria"
@@ -121,7 +121,7 @@ $produto = mysqli_fetch_array($resultado);
 
     </form>
 
-    <a href="listar_produtos.php">Voltar</a>
+    <a href="listar_produto.php">Voltar</a>
 
 </div>
 

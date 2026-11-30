@@ -1,3 +1,4 @@
+<?php require_once "verificar_sessao.php"; ?>
 <?php
 
 require_once "conexao.php";
@@ -16,6 +17,7 @@ $resultado = mysqli_stmt_get_result($comando);
 <html lang="pt-br">
 
 <head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta charset="UTF-8">
     <title>Listar Usuários</title>
 </head>
@@ -34,6 +36,7 @@ $resultado = mysqli_stmt_get_result($comando);
             <th>ID</th>
             <th>Nome</th>
             <th>E-mail</th>
+            <th>Ação</th>
         </tr>
 
         <?php
@@ -49,6 +52,7 @@ $resultado = mysqli_stmt_get_result($comando);
             <td><?php echo htmlspecialchars($usuario['nome']); ?></td>
 
             <td><?php echo htmlspecialchars($usuario['email']); ?></td>
+            <td><a href="editar_usuario.php?idusuario=<?php echo $usuario['idusuario']; ?>">Editar</a></td>
 
         </tr>
 

@@ -1,10 +1,15 @@
+<?php require_once "verificar_sessao.php"; ?>
 
 <?php
 require_once "conexao.php";
 
-$sql = "SELECT * FROM produtos ORDER BY idproduto DESC";
-
-$resultado = mysqli_query($conexao, $sql);
+$pesquisa = trim($_GET['pesquisa'] ?? '');
+$sql = "SELECT * FROM produtos WHERE nome LIKE ? ORDER BY idproduto DESC";
+$comando = mysqli_prepare($conexao, $sql);
+$termo = "%" . $pesquisa . "%";
+mysqli_stmt_bind_param($comando, "s", $termo);
+mysqli_stmt_execute($comando);
+$resultado = mysqli_stmt_get_result($comando);
 
 if (!$resultado) {
     die("Erro ao listar produtos: " . mysqli_error($conexao));
@@ -15,6 +20,7 @@ if (!$resultado) {
 <html lang="pt-br">
 
 <head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -97,6 +103,7 @@ if (!$resultado) {
     <h1>Chaparral Pesca</h1>
 
     <h3>Produtos Cadastrados</h3>
+    <form method="get" class="mb-3"><input type="text" name="pesquisa" placeholder="Pesquisar produto" value="<?php echo htmlspecialchars($pesquisa); ?>"><button type="submit">Pesquisar</button> <a href="listar_produto.php">Limpar</a></form>
 
     <table>
 
@@ -127,7 +134,7 @@ if (!$resultado) {
                     <td><?php echo htmlspecialchars($produto['estoque']); ?></td>
 
                     <td>
-                        <?php echo htmlspecialchars($produto['foto'] ?? 'Sem foto'); ?>
+                        <?php if (!empty($produto['foto'])) { ?><img src="uploads/<?php echo rawurlencode($produto['foto']); ?>" width="70" alt="Foto do produto"><?php } else { echo 'Sem foto'; } ?>
                     </td>
 
                     <td><?php echo htmlspecialchars($produto['destaque']); ?></td>

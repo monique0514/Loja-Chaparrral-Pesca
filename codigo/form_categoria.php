@@ -1,6 +1,8 @@
+<?php require_once "verificar_sessao.php"; ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <meta charset="UTF-8">
     <title>Cadastrar Categoria</title>
 

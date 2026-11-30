@@ -1,87 +1,98 @@
+
+<?php
+
+require_once "verificar_sessao.php";
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Chaparral Pesca - Página Principal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <style>
-        body {
-            background-color: #e8eee9;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
+    <title>Chaparral Pesca</title>
 
-        .container {
-            width: 400px;
-            margin: 80px auto;
-            background-color: white;
-            padding: 35px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0px 4px 12px #00000030;
-        }
-
-        h1 {
-            color: #17452c;
-        }
-
-        p {
-            color: #666;
-        }
-
-        a {
-            display: block;
-            background-color: #17452c;
-            color: white;
-            padding: 13px;
-            margin-top: 15px;
-            border-radius: 6px;
-            text-decoration: none;
-        }
-
-        a:hover {
-            background-color: #286b43;
-        }
-
-        .sair {
-            background-color: #d6a72c;
-            color: white;
-        }
-
-        .sair:hover {
-            background-color: #b88c1e;
-        }
-    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 </head>
 
-<body>
+<body class="bg-light">
 
-    <div class="container">
+    <div class="container py-5">
 
-        <h1>Chaparral Pesca</h1>
+        <div class="card p-4 shadow">
 
-        <p>Bem-vindo ao sistema da nossa loja!</p>
+            <h1 class="text-success">
+                Chaparral Pesca
+            </h1>
 
-        <h3>Menu Principal</h3>
+            <p>
+                Bem-vindo,
+                <?php echo htmlspecialchars($_SESSION['nome']); ?>!
+            </p>
 
-        <a href="form_produto.php">Cadastrar Produtos</a>
+            <div class="row g-2">
 
-        <a href="listar_produto.php">Listar Produtos</a>
+                <?php
 
-        <a href="form_cliente.php">Cadastrar Clientes</a>
+                $links = [
 
-        <a href="listar_cliente.php">Listar Clientes</a>
+                    'Cadastrar Produtos' => 'form_produto.php',
 
-        <a href="form_venda.php">Registrar Venda</a>
+                    'Listar/Pesquisar Produtos' => 'listar_produto.php',
 
-        <a href="logout.php" class="sair">Sair do Sistema</a>
+                    'Cadastrar Clientes' => 'form_cliente.php',
 
-    </div> 
+                    'Listar/Pesquisar Clientes' => 'listar_cliente.php',
+
+                    'Cadastrar Categorias' => 'form_categoria.php',
+
+                    'Listar Categorias' => 'listar_categorias.php',
+
+                    'Cadastrar Fornecedores' => 'form_fornecedor.php',
+
+                    'Listar Fornecedores' => 'listar_fornecedores.php',
+
+                    'Cadastrar Marcas' => 'form_marca.php',
+
+                    'Listar Marcas' => 'listar_marcas.php',
+
+                    'Cadastrar Usuários' => 'form_usuario.php',
+
+                    'Listar Usuários' => 'listar_usuarios.php',
+
+                    'Registrar Venda' => 'form_venda.php',
+
+                    'Listar Vendas' => 'listar_vendas.php'
+
+                ];
+
+                foreach ($links as $nome => $url) {
+
+                    echo '<div class="col-md-4">';
+
+                    echo '<a class="btn btn-success w-100" href="'.$url.'">'.$nome.'</a>';
+
+                    echo '</div>';
+
+                }
+
+                ?>
+
+            </div>
+
+            <a class="btn btn-warning mt-3" href="logout.php">
+                Sair do Sistema
+            </a>
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>

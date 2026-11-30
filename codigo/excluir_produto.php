@@ -1,3 +1,4 @@
+<?php require_once "verificar_sessao.php"; ?>
 <?php
 
 require_once "conexao.php";
@@ -11,12 +12,12 @@ $comando = mysqli_prepare($conexao, $sql);
 mysqli_stmt_bind_param($comando, "i", $idproduto);
 
 if (mysqli_stmt_execute($comando)) {
-    header("Location: listar_produtos.php");
+    header("Location: listar_produto.php");
     exit;
 } else {
     echo "Não foi possível excluir o produto.";
     echo "<br>Ele pode estar relacionado a alguma venda.";
-    echo "<br><a href='listar_produtos.php'>Voltar</a>";
+    echo "<br><a href='listar_produto.php'>Voltar</a>";
 }
 
 ?>

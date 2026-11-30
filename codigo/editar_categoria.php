@@ -1,3 +1,4 @@
+<?php require_once "verificar_sessao.php"; ?>
 <?php
 require_once "conexao.php";
 
@@ -49,7 +50,7 @@ $categoria = mysqli_fetch_array($resultado);
 
     <h2>Editar Categoria</h2>
 
-    <form action="atualizar_categoria.php" method="GET">
+    <form action="atualizar_categoria.php" method="POST">
 
         <input type="hidden" name="idcategoria"
         value="<?php echo $categoria['idcategoria']; ?>">

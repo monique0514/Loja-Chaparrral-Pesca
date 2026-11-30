@@ -1,24 +1,7 @@
+<?php require_once "verificar_sessao.php"; ?>
 <?php
 require_once "conexao.php";
-
-$idproduto = $_POST['idproduto'];
-$nome = $_POST['nome'];
-$descricao = $_POST['descricao'];
-$preco = $_POST['preco'];
-$estoque = $_POST['estoque'];
-$foto = $_POST['foto'];
-$destaque = $_POST['destaque'];
-$idcategoria = $_POST['idcategoria'];
-$idfornecedor = $_POST['idfornecedor'];
-$idmarca = $_POST['idmarca'];
-
-$sql = "UPDATE produtos SET nome = ?, descricao = ?, preco = ?, estoque = ?, foto = ?, destaque = ?, idcategoria = ?, idfornecedor = ?, idmarca = ? WHERE idproduto = ?";
-
-$comando = mysqli_prepare($conexao, $sql);
-
-mysqli_stmt_bind_param($comando, "ssdissiiii", $nome, $descricao, $preco, $estoque, $foto, $destaque, $idcategoria, $idfornecedor, $idmarca, $idproduto);
-
-mysqli_stmt_execute($comando);
-
-header("Location: listar_produtos.php");
+$id=(int)$_POST['idproduto']; $nome=trim($_POST['nome']); $descricao=trim($_POST['descricao']); $preco=(float)$_POST['preco']; $estoque=(int)$_POST['estoque']; $destaque=isset($_POST['destaque'])?1:0; $cat=(int)$_POST['idcategoria']; $for=(int)$_POST['idfornecedor']; $marca=(int)$_POST['idmarca'];
+if(isset($_FILES['foto']) && $_FILES['foto']['error']===UPLOAD_ERR_OK){$ext=strtolower(pathinfo($_FILES['foto']['name'],PATHINFO_EXTENSION)); if(!in_array($ext,['jpg','jpeg','png','webp'])) die('Formato inválido'); $foto=uniqid('produto_',true).'.'.$ext; if(!move_uploaded_file($_FILES['foto']['tmp_name'],__DIR__.'/uploads/'.$foto)) die('Erro ao salvar foto'); $sql="UPDATE produtos SET nome=?,descricao=?,preco=?,estoque=?,foto=?,destaque=?,idcategoria=?,idfornecedor=?,idmarca=? WHERE idproduto=?"; $c=mysqli_prepare($conexao,$sql); mysqli_stmt_bind_param($c,"ssdissiiii",$nome,$descricao,$preco,$estoque,$foto,$destaque,$cat,$for,$marca,$id);}else{$sql="UPDATE produtos SET nome=?,descricao=?,preco=?,estoque=?,destaque=?,idcategoria=?,idfornecedor=?,idmarca=? WHERE idproduto=?"; $c=mysqli_prepare($conexao,$sql); mysqli_stmt_bind_param($c,"ssdiiiii",$nome,$descricao,$preco,$estoque,$destaque,$cat,$for,$marca,$id);}
+if(mysqli_stmt_execute($c)){header("Location: listar_produto.php");exit;} die("Erro ao atualizar: ".mysqli_stmt_error($c));
 ?>

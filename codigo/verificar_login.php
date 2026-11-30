@@ -1,46 +1,58 @@
+
 <?php
+
 session_start();
 
 require_once "conexao.php";
 
-$email = $_POST['email'];
-$senha = $_POST['senha'];
 
-$sql = "SELECT * FROM usuarios WHERE email = ?";
+$email = trim($_POST['email'] ?? '');
+
+$senha = $_POST['senha'] ?? '';
+
+
+$sql = "SELECT idusuario, nome, email, senha FROM usuarios WHERE email = ?";
+
+
 $comando = mysqli_prepare($conexao, $sql);
 
-mysqli_stmt_bind_param($comando, "s", $email);
+
+mysqli_stmt_bind_param(
+    $comando,
+    "s",
+    $email
+);
+
+
 mysqli_stmt_execute($comando);
 
+
 $resultado = mysqli_stmt_get_result($comando);
-$quantidade = mysqli_num_rows($resultado);
 
-if ($quantidade == 1) {
 
-    $linha = mysqli_fetch_array($resultado);
-    $senha_banco = $linha['senha'];
+$usuario = mysqli_fetch_assoc($resultado);
 
-    if (password_verify($senha, $senha_banco)) {
 
-        $nome = $linha['nome'];
-        $email = $linha['email'];
-        $idusuario = $linha['idusuario'];
+if ($usuario && password_verify($senha, $usuario['senha'])) {
 
-        $_SESSION['email'] = $email;
-        $_SESSION['nome'] = $nome;
-        $_SESSION['idusuario'] = $idusuario;
+    session_regenerate_id(true);
 
-        header("Location: principal.php");
-        exit;
+    $_SESSION['idusuario'] = $usuario['idusuario'];
 
-    } else {
+    $_SESSION['nome'] = $usuario['nome'];
 
-        header("Location: index.php?erro=login&email=" . urlencode($email));
-        exit;
-    }
+    $_SESSION['email'] = $usuario['email'];
 
-} else {
 
-    header("Location: index.php?erro=login&email=" . urlencode($email));
+    header("Location: principal.php");
+
     exit;
+
 }
+
+
+header("Location: index.php?erro=login");
+
+exit;
+
+?>

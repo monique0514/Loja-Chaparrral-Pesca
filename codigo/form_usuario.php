@@ -1,36 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
+
     <meta charset="UTF-8">
+
     <title>Cadastro de Usuário</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
 </head>
 
-<body>
+<body class="bg-light">
 
-    <h2>Cadastro de Usuário</h2>
+    <div class="container">
 
-    <form action="salvar_usuario.php" method="post">
+        <div class="card p-4 mx-auto mt-5" style="max-width:500px">
 
-        Nome: <br>
-        <input type="text" name="nome" required>
-        <br><br>
+            <h2>Cadastro de Usuário</h2>
 
-        E-mail: <br>
-        <input type="email" name="email" required>
-        <br><br>
+            <form action="salvar_usuario.php" method="post">
 
-        Senha: <br>
-        <input type="password" name="senha" required>
-        <br><br>
+                <label class="form-label">Nome</label>
 
-        <input type="submit" value="Cadastrar">
+                <input class="form-control mb-3" name="nome" required>
 
-    </form>
 
-    <br>
+                <label class="form-label">E-mail</label>
 
-    <a href="index.php">Voltar ao login</a>
+                <input class="form-control mb-3" type="email" name="email" required>
+
+
+                <label class="form-label">Senha</label>
+
+                <input class="form-control mb-3" type="password" name="senha" minlength="6" required>
+
+
+                <button class="btn btn-success">
+                    Cadastrar
+                </button>
+
+            </form>
+
+            <a href="index.php" class="mt-3">
+                Voltar ao login
+            </a>
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>
