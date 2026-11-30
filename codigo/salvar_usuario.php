@@ -1,53 +1,17 @@
+$sql = "SELECT idusuario FROM usuarios WHERE email = ?";
 
-<?php
+$consulta = mysqli_prepare($conexao, $sql);
 
-require_once "conexao.php";
+mysqli_stmt_bind_param($consulta, "s", $email);
 
-$nome = trim($_POST['nome'] ?? '');
+mysqli_stmt_execute($consulta);
 
-$email = trim($_POST['email'] ?? '');
+$resultado = mysqli_stmt_get_result($consulta);
 
-$senha = $_POST['senha'] ?? '';
+if (mysqli_num_rows($resultado) > 0) {
 
-
-if (
-    $nome === '' ||
-    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
-    strlen($senha) < 6
-) {
-
-    die("Preencha os dados corretamente. <a href='form_usuario.php'>Voltar</a>");
+    die("Este e-mail já está cadastrado!
+    <br>
+    <a href='form_usuario.php'>Voltar</a>");
 
 }
-
-
-$hash = password_hash($senha, PASSWORD_DEFAULT);
-
-
-$sql = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
-
-
-$comando = mysqli_prepare($conexao, $sql);
-
-
-mysqli_stmt_bind_param(
-    $comando,
-    "sss",
-    $nome,
-    $email,
-    $hash
-);
-
-
-if (mysqli_stmt_execute($comando)) {
-
-    header("Location: index.php?cadastro=ok");
-
-    exit;
-
-}
-
-
-die("Não foi possível cadastrar. Talvez esse e-mail já esteja cadastrado. <a href='form_usuario.php'>Voltar</a>");
-
-?>
