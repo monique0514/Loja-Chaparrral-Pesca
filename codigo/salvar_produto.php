@@ -1,4 +1,3 @@
-
 <?php
 
 require_once "verificar_sessao.php";
